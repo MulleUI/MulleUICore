@@ -1,21 +1,20 @@
 {
    project =
    {
-      description="🌀 UI for mulle-objc - Desktop and Mobile";
+      description="Part of [MulleUI](https://github.com/MulleUI) — UIKit-shaped modular GUI libraries for mulle-objc.";
       domain="github";
       language="c";
       dialect="objc";
       name="MulleUICore";
-      version="0.1.1";
       user="MulleUI";
       repo="MulleUICore";
-      homepage="https://github.com/MulleUI/MulleUI";
+      homepage="https://github.com/MulleUI/MulleUICore";
       license="UNLICENSED";
    };
    dependencies =
    (
       {
-         description="🎪 MulleUIWindow provides UIWindow and extends UIView functionality";
+         description="Part of [MulleUI](https://github.com/MulleUI) — UIKit-shaped modular GUI libraries for mulle-objc.";
          domain="github";
          name="MulleUIWindow";
          repo="MulleUIWindow";
@@ -23,7 +22,7 @@
          user="MulleUI";
       },
       {
-         description="🌠 MulleGraphics provides CALayer subclasses";
+         description="Part of [MulleUI](https://github.com/MulleUI) — UIKit-shaped modular GUI libraries for mulle-objc.";
          domain="github";
          name="MulleGraphics";
          repo="MulleGraphics";
@@ -33,9 +32,9 @@
       {
          description="📒 Lists mulle-objc runtime information contained in executables.";
          domain="github";
-         name="mulle-objc-list";
-         repo="mulle-objc-list";
-         url="https://github.com/mulle-objc/mulle-objc-list";
+         name="mulle-objc-tools";
+         repo="mulle-objc-tools";
+         url="https://github.com/mulle-objc/mulle-objc-tools";
          user="mulle-objc";
       }
    );
