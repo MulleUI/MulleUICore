@@ -17,6 +17,7 @@ src/CGGraphicsLayer+UILayer.m
 src/CGImage+UIImage.m
 src/MulleUICore.m
 src/UIApplication+UIWindow.m
+src/UIView+CARenderCache.m
 src/UIView+CAShadowLayer.m
 src/UIView+CGGraphicsLayer.m
 src/UIWindow+CGColor.m

@@ -45,7 +45,7 @@
 // CG helper
 @implementation CGContext( UIWindow)
 
-- (id <UIImage>) imageWithFramebuffer:(id <UILayer>) framebuffer
+- (id <UIImage>) imageWithFramebuffer:(id <UIFramebuffer>) framebuffer
                        nameUTF8String:(char *) nameUTF8String
 {
    CGFramebuffer   *layer = (CGFramebuffer *) framebuffer;
@@ -61,6 +61,26 @@
    return( image);
 }
 
+- (struct CGBitmap) RGBABytesBitmapOfFramebuffer:(id <UIFramebuffer>) framebuffer
+                                       allocator:(struct mulle_allocator *) allocator
+{
+   CGImage         *image;
+   struct CGBitmap  bitmap;
+
+   assert( [framebuffer isKindOfClass:[CGFramebuffer class]]);
+
+   image = (CGImage *) [self imageWithFramebuffer:framebuffer
+                                    nameUTF8String:NULL];
+   if( ! image)
+   {
+      memset( &bitmap, 0, sizeof( bitmap));
+      return( bitmap);
+   }
+
+   return( [self RGBABytesBitmapOfImage:image
+                              allocator:allocator]);
+}
+
 @end
 
 
@@ -69,10 +89,19 @@
 // runtime treatment (and UIGraphicsContext conformance) as CGContext.
 @implementation CGNullContext( UIWindow)
 
-- (id <UIImage>) imageWithFramebuffer:(id <UILayer>) framebuffer
+- (id <UIImage>) imageWithFramebuffer:(id <UIFramebuffer>) framebuffer
                        nameUTF8String:(char *) nameUTF8String
 {
    return( nil);
+}
+
+- (struct CGBitmap) RGBABytesBitmapOfFramebuffer:(id <UIFramebuffer>) framebuffer
+                                       allocator:(struct mulle_allocator *) allocator
+{
+   struct CGBitmap   bitmap;
+
+   memset( &bitmap, 0, sizeof( bitmap));
+   return( bitmap);
 }
 
 @end

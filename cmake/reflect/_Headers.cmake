@@ -67,6 +67,7 @@ src/CGImage+UIImage.h
 src/MulleObjCDeps+MulleUICore.h
 src/MulleUICore.h
 src/UIApplication+UIWindow.h
+src/UIView+CARenderCache.h
 src/UIView+CAShadowLayer.h
 src/UIView+CGGraphicsLayer.h
 src/UIWindow+CGColor.h

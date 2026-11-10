@@ -19,6 +19,7 @@
 #import "CGImage+UIImage.h"
 #import "MulleObjCDeps+MulleUICore.h"
 #import "UIApplication+UIWindow.h"
+#import "UIView+CARenderCache.h"
 #import "UIView+CAShadowLayer.h"
 #import "UIView+CGGraphicsLayer.h"
 #import "UIWindow+CGColor.h"
