@@ -48,16 +48,17 @@
 - (id <UIImage>) imageWithFramebuffer:(id <UIFramebuffer>) framebuffer
                        nameUTF8String:(char *) nameUTF8String
 {
-   CGFramebuffer   *layer = (CGFramebuffer *) framebuffer;
+   CGFramebuffer   *layer;
    CGImage         *image;
 
-   assert( [framebuffer isKindOfClass:[CGFramebuffer class]]);
+   layer = MULLE_OBJC_CLASS_CAST( CGFramebuffer, framebuffer);
 
-   image = [[[CGImage alloc] initWithSharedGPUTexture:[layer sharedGPUTexture]
-                                           bitmapSize:[layer bitmapSize]
-                                         textureFlags:[layer textureFlags]
-                                       nameUTF8String:nameUTF8String
-                                              context:self] autorelease];
+   // The view shares the framebuffer's ownership token, never its context-local
+   // FBO. `imageWithImage:` takes that token from the source internally and
+   // always returns a plain (autoreleased) CGImage, so the wrapper stays private.
+   image = [CGImage imageWithImage:layer
+                   nameUTF8String:nameUTF8String
+                          context:self];
    return( image);
 }
 
@@ -66,8 +67,6 @@
 {
    CGImage         *image;
    struct CGBitmap  bitmap;
-
-   assert( [framebuffer isKindOfClass:[CGFramebuffer class]]);
 
    image = (CGImage *) [self imageWithFramebuffer:framebuffer
                                     nameUTF8String:NULL];
@@ -105,4 +104,3 @@
 }
 
 @end
-

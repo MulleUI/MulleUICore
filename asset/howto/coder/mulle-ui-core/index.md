@@ -18,7 +18,7 @@ mulle-sde code search shadowLayer
 ## Local references
 
 - `README.md`
-- `asset/dox/TOC.md`
+- `asset/dox/api/toc/index.md`
 - `src/MulleUICore.h`
 - `src/UIApplication+UIWindow.h` / `.m` — bootstrap C functions
 - `src/UIView+CGGraphicsLayer.h` / `.m` — view-to-layer forwarding

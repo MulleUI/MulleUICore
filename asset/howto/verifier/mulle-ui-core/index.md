@@ -21,7 +21,7 @@ mulle-sde code search preferredImageLayerClass
 ## Local references
 
 - `README.md`
-- `asset/dox/TOC.md`
+- `asset/dox/api/toc/index.md`
 - `src/MulleUICore.h`
 - `src/UIApplication+UIWindow.h`
 - `src/UIApplication+UIWindow.m`
