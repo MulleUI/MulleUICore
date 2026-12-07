@@ -1,5 +1,7 @@
 # MulleUICore
 
+Part of [MulleUI](https://github.com/MulleUI) — UIKit-shaped modular GUI libraries for mulle-objc.
+
 #### Part of [MulleUI](https://github.com/MulleUI) — UIKit-shaped modular GUI libraries for mulle-objc.
 
 This library combines MulleUIWindow (windows, views, events) with MulleGraphics
@@ -93,7 +95,7 @@ callback to preempt the layer's own drawing, or `YES` to draw underneath it
 
 ## Build the demo
 
-The `demo/` folder is a [mulle-sde](//github.com/mulle-sde) project:
+The `demo/` folder is a [mulle-sde](https://mulle-sde.github.io/) project:
 
 ``` sh
 cd demo
@@ -187,66 +189,26 @@ sees the UIButton's changed state.
 
 ## Add
 
-
-
-
-
-### Add MulleUICore as a cmake subproject
-
-In your code include its header:
-
-``` c
-#include <MulleUICore/MulleUICore.h>
-```
-
-Add MulleUICore and its dependencies to your `CMakeLists.txt` with
-[FetchContent](https://cmake.org/cmake/help/latest/module/FetchContent.html):
-
-``` cmake
-include( FetchContent)
-
-include_directories( SYSTEM "${CMAKE_BINARY_DIR}/include")
-
-set( MULLEUIWINDOW_TAG "master" CACHE STRING "branch or tag to fetch MulleUIWindow from")
-
-FetchContent_Declare( MULLEUIWINDOW
-   GIT_REPOSITORY https://github.com/MulleUI/MulleUIWindow.git
-   GIT_TAG        "${MULLEUIWINDOW_TAG}")
-FetchContent_MakeAvailable( MULLEUIWINDOW)
-
-set( MULLEGRAPHICS_TAG "master" CACHE STRING "branch or tag to fetch MulleGraphics from")
-
-FetchContent_Declare( MULLEGRAPHICS
-   GIT_REPOSITORY https://github.com/MulleUI/MulleGraphics.git
-   GIT_TAG        "${MULLEGRAPHICS_TAG}")
-FetchContent_MakeAvailable( MULLEGRAPHICS)
-
-set( MULLE__OBJC__TOOLS_TAG "master" CACHE STRING "branch or tag to fetch mulle-objc-tools from")
-
-FetchContent_Declare( MULLE__OBJC__TOOLS
-   GIT_REPOSITORY https://github.com/mulle-objc/mulle-objc-tools.git
-   GIT_TAG        "${MULLE__OBJC__TOOLS_TAG}")
-FetchContent_MakeAvailable( MULLE__OBJC__TOOLS)
-
-set( MULLEUICORE_TAG "master" CACHE STRING "branch or tag to fetch MulleUICore from")
-
-FetchContent_Declare( MULLEUICORE
-   GIT_REPOSITORY https://github.com/MulleUI/MulleUICore.git
-   GIT_TAG        "${MULLEUICORE_TAG}")
-FetchContent_MakeAvailable( MULLEUICORE)
-
-target_link_libraries( ${PROJECT_NAME} PUBLIC MulleUICore)
-```
-
-Or add to your mulle-sde project with:
+Use [mulle-sde](https://mulle-sde.github.io/) to add MulleUICore to your project:
 
 ``` sh
 mulle-sde add github:MulleUI/MulleUICore
 ```
 
+To only add the sources of MulleUICore with dependency
+sources use [clib](https://github.com/clibs/clib):
+
+
+``` sh
+clib install --out src/MulleUI MulleUI/MulleUICore
+```
+
+Add `-isystem src/MulleUI` to your `CFLAGS` and compile all the sources that were downloaded with your project.
+
+
 ## Install
 
-Use [mulle-sde](//github.com/mulle-sde) to build and install MulleUICore and all dependencies:
+Use [mulle-sde](https://mulle-sde.github.io/) to build and install MulleUICore and all dependencies:
 
 ``` sh
 mulle-sde install --prefix /usr/local \
