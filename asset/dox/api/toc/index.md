@@ -65,7 +65,7 @@ Umbrella header providing version information. Includes all dependencies via
 #### Version Information
 
 ```c
-#define MULLE_UI_CORE_VERSION  ((0UL << 20) | (1 << 8) | 1)
+#define MULLE_UI_CORE_VERSION  ((0UL << 20) | (2 << 8) | 0)
 
 static inline unsigned int   MulleUI_get_version_major( void);
 static inline unsigned int   MulleUI_get_version_minor( void);
@@ -76,7 +76,7 @@ uint32_t   MulleUICore_get_version( void);
 ```
 
 - `MULLE_UI_CORE_VERSION` — compile-time version of this library
-  (major 0, minor 1, patch 1); the `MulleUI_get_version_*()` inlines decode it
+  (major 0, minor 2, patch 0); the `MulleUI_get_version_*()` inlines decode it
 - `MulleUICore_get_version()` — runtime version as uint32_t, declared
   `MULLE_UI_CORE_GLOBAL` (import/export visibility from `include.h`)
 - `_major/_minor/_patch` — decoded version components of `MULLE_UI_CORE_VERSION`
@@ -290,7 +290,30 @@ because downstream libraries use it to declare their load dependencies.
 @end
 ```
 
-### 3.12. Private: `UIWindow+CGFramebuffer.m`
+### 3.12. `UIView+CARenderCache.h`
+
+Render-cache support on UIView. A view marked with `-needsCaching` (set via
+`-setNeedsCaching`) is rendered, together with its whole subtree, into an
+offscreen `CGFramebuffer`. That framebuffer is then used as the `_cacheLayer`
+and composites all the drawing in one go, skipping the per-layer and
+per-subview rendering.
+
+```objc
+@interface UIView( CARenderCache)
+
+// Bottom up (subviews first). Called by UIWindow immediately before the
+// window framebuffer is bound. Cheap, if no view requests caching.
+- (void) updateRenderCachesWithContext:(id <UIGraphicsContext>) context
+                             frameInfo:(struct CGFrameInfo *) info;
+
+@end
+```
+
+**Implementation note:** `updateRenderCachesWithContext:frameInfo:` runs bottom
+up (subviews first) and is called by UIWindow immediately before the window
+framebuffer is bound. It is cheap when no view in the subtree requests caching.
+
+### 3.13. Private: `UIWindow+CGFramebuffer.m`
 
 This file has no public header. Despite the filename, the implementation
 declares `@implementation CGContext( UIWindow)` — a private category on
