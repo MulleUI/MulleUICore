@@ -1,6 +1,8 @@
 ## 0.2.0
 
 
+
+
 * document the new `UIView( CARenderCache)` API and `updateRenderCachesWithContext:frameInfo:` in the API reference
 * add FetchContent-based instructions for embedding MulleUICore as a CMake subproject
 * explain the `changes`/render-cache flow for views marked with `-needsCaching`
